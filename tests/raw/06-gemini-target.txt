@@ -1,0 +1,1 @@
+for gemini: here's my 40 page api doc [doc pasted], tell me which endpoints i need to sync a users calendar and write the code in typescript

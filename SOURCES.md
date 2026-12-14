@@ -27,6 +27,29 @@ https://code.claude.com/docs/en/best-practices
 - Phrases like "think harder" and "don't be lazy" are outdated habits. → *Cut*
 - After two failed corrections, start fresh with a better prompt. → *Honest limits*
 
+**OpenAI: Codex best practices, Prompting GPT-6.2 in Codex, and "Rethinking skills and prompts for GPT-6 Astra"**
+- https://developers.openai.com/codex/learn/best-practices
+- https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra
+- https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+- Describe the task like a colleague and say what you'll look for in review. → *Done / verify*
+- Define "complete" up front, and drop "re-test at every step" (the model self-verifies and may over-test). → *Finish line, not checkpoints*
+- Strong "ask first" wording makes newer models stop work they could safely do; grant standing permission for safe loops. → *agent mode boundaries*
+- Point to docs with their trigger instead of "read everything before every edit". → *agent mode*
+- Skill descriptions should say exactly when to use them. → *system mode*
+
+**Google: Gemini prompt design strategies**
+https://ai.google.dev/gemini-api/docs/prompting-strategies
+- Gemini 3: put persona, critical constraints and output format first; documents next; the question last with an anchor phrase ("Based on the information above"); one structure format per prompt; terse by default; keep temperature at the default. → *other-llm table*
+- Define ambiguous terms; use consistent few-shot formatting. → *Reframe*, *Show, don't describe*
+
+**GitHub: Copilot cloud agent, get the best results**
+https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results
+- A well-scoped task has a problem description, acceptance criteria and the files to change; treat an issue as a prompt; repo instructions on how to build and test lead to more mergeable PRs. → *Core formula*, *other-llm table*
+
+**Cursor: Rules**
+https://cursor.com/docs/rules
+- Rules should be focused, actionable and scoped; under 500 lines; with concrete examples or referenced files. → *system mode*
+
 ## Practitioners
 
 **Boris Cherny (creator of Claude Code)**: three things to tell the model: the task, the effort it deserves, and how to verify its work; talk to it like a coworker rather than over-scaffolding. → *The core formula*

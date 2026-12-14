@@ -1,0 +1,18 @@
+<goal>
+Make [[site, framework, hosting]] measurably faster. Targets on [[key pages]]: LCP under 2.5 s, INP under 200 ms, CLS under 0.1 (Core Web Vitals), measured on a throttled mobile profile.
+</goal>
+
+<orchestrator>
+First, measure: run Lighthouse (or [[your tool]]) on each key page and record a baseline. Then pick the work below based on what the measurements show, and define any shared changes (build config, shared components) before starting workers so no two touch the same files.
+</orchestrator>
+
+<workers>
+Run in parallel; each owns only its files and returns a five-line summary with before/after numbers.
+1. Images and fonts: owns [[asset pipeline / image components]]. Modern formats, responsive sizes, lazy loading, font-display swap.
+2. JavaScript weight: owns [[bundler config]]. Bundle analysis, code-splitting by route, remove unused dependencies.
+3. Server/data: owns [[API or SSR code]]. Caching headers, slow queries, response times.
+</workers>
+
+<done_when>
+A final reviewer re-runs the same measurements on the same pages and reports before/after for every target, flagging any page that got worse. No visual or functional regressions on [[key pages]] (screenshots compared).
+</done_when>

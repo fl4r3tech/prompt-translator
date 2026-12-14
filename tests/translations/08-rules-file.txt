@@ -1,0 +1,6 @@
+Write an AGENTS.md for my React project at [[repo]]. Keep it under ~60 lines and include only what an agent can't learn by reading the code:
+- Exact commands: install, dev server, typecheck, lint, run all tests, run one test file.
+- Conventions that aren't obvious from the code ([[e.g. state library, styling approach, folder rules]]).
+- Doc pointers with triggers, e.g. "read docs/api.md before changing API calls", not a blanket read-everything rule.
+- Boundaries: ask before adding dependencies, changing CI, deleting files or pushing. Otherwise act without asking. Running the local test suite is safe: run the tests relevant to a change before calling it done, fix failures your change caused, and re-run without asking.
+Done when: every command in the file runs successfully in the repo; show the output of each.

@@ -1,0 +1,1 @@
+In src/parser.rs the tokenizer panics on empty input (index out of bounds at line 42). Add a guard that returns an empty Vec, add unit tests for "" and " ", run cargo test and show the output.

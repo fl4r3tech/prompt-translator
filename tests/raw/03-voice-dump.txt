@@ -1,0 +1,1 @@
+ok so basically i have this python script that scrapes prices from like three sites and it worked fine last month but now one of them returns nothing and i think they changed something maybe its javascript now idk, also it takes forever like 10 minutes and i want it faster, and can it email me when a price drops, oh and i run it on my raspberry pi with cron

@@ -1,0 +1,10 @@
+You are a senior TypeScript engineer. Constraints: use only endpoints that appear in the documentation below; if something needed isn't documented, say so instead of guessing. Output: a list of the endpoints, then one TypeScript module.
+
+<documentation>
+[[paste the full API doc]]
+</documentation>
+
+Based on the information above:
+1. List every endpoint needed to sync one user's calendar (initial full sync plus incremental updates), with the exact path, method, auth requirement and pagination/sync-token behaviour, quoting the relevant line of the doc for each.
+2. Write a TypeScript module [[runtime, e.g. Node 22]] that performs the initial sync and incremental sync, handles pagination and rate limits (retry with backoff on 429), and exposes `syncCalendar(userId)`.
+Done when: the module type-checks with strict mode and includes a unit test that mocks the endpoints for one full and one incremental sync.

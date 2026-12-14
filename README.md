@@ -70,7 +70,7 @@ This project is independent and not affiliated with or endorsed by Anthropic, Op
 
 ## Contributing
 
-Rule changes need a source; example additions just need to be real. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Rule changes need a source; example additions just need to be real. Run `python tests/run.py` and `python tools/lint_prompt.py <your-translation.txt>` before opening a PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

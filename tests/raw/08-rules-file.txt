@@ -1,0 +1,1 @@
+make me an agents.md for my react project. ALWAYS ask me before doing anything. think step by step. read all the docs before every edit. run all tests after every change.

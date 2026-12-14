@@ -1,0 +1,18 @@
+Goal: fix and speed up my Python price-scraper (3 sites) running on a Raspberry Pi via cron, and add price-drop email alerts.
+
+<context>
+Script: [[path]]. Last worked: about a month ago.
+Site [[B]] now returns no data. Likely cause: the prices are now rendered client-side by JavaScript, so the raw HTML no longer contains them.
+A full run takes ~10 minutes.
+Runs from cron on a Raspberry Pi ([[model, OS]]), so memory and CPU are limited.
+</context>
+
+<task>
+1. Diagnose site [[B]] first: check the network requests for a JSON/XHR endpoint that returns the prices (preferred), and fall back to a headless browser only if there isn't one. Note: a headless browser is heavy on a Pi.
+2. Profile the run and cut the time: fetch the three sites concurrently (asyncio + httpx or a thread pool), with timeouts and polite rate limits.
+3. Add alerting: store the last seen price per item (SQLite), and send an email via SMTP when a price drops by [[threshold, e.g. 5%]]. Read credentials from environment variables, never from the script.
+</task>
+
+<done_when>
+All three sites return prices, a run finishes in under [[target, e.g. 1 minute]] (show before/after timings), and a test with a faked lower price triggers exactly one email (use a local SMTP debug server). Show the outputs.
+</done_when>

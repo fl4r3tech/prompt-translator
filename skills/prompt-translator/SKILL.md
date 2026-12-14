@@ -17,7 +17,7 @@ Every translated prompt must contain these four parts:
 
 1. **TASK**: what to produce, stated the way you'd brief a capable coworker. Use an action verb and name the deliverable and its format.
 2. **CONTEXT**: what the model can't see. That means hardware, versions, decisions already made, what was tried and failed, and the exact files, errors and logs.
-3. **DONE / VERIFY**: how the model checks its own work. That can be a test, a build exit code, a diff, criteria to grade against, or sources to cross-check. Ask for evidence: the command it ran and the output.
+3. **DONE / VERIFY**: what "finished" means and what you'll look at when you review it. That can be a test, a build exit code, a diff, criteria to grade against, or sources to cross-check. Ask for evidence: the command it ran and the output. Define the *finish line*, not a checkpoint after every step. Current models check their own work unprompted, and "re-test after every edit" makes them over-test.
 4. **EFFORT / SCOPE**: how hard to work and how big to go. For example "minimal fix only", "be ambitious: X, Y, Z", or `[set effort high]`.
 
 Add these only when they earn their tokens: constraints (each with its reason), output format, examples, and a one-line role.
@@ -74,7 +74,8 @@ Add these only when they earn their tokens: constraints (each with its reason), 
 - **Show, don't ask**, for reversible work: "Don't ask whether to try it. Build it and come back with a demo." Keep the ask-first rule for anything irreversible.
 - For anything bigger than a quick fix, plan first: "Plan the change and show me before editing."
 - When the spec is unclear, use the interview pattern: "Interview me with multiple-choice questions until you could write SPEC.md, then write it."
-- State reversibility limits: ask before pushing, deleting, deploying or touching hardware.
+- State reversibility limits narrowly: ask before pushing, deleting, deploying or touching hardware. Don't write blanket "always ask first" or "stop for review after the first pass". Newer models take that literally and stop with work half done. For safe loops (local tests, rebuilds), grant standing permission: "run the tests, fix failures your change caused, and re-run without asking."
+- Point to docs with their trigger ("read database.md before schema changes"), not "read all the docs before every edit".
 - If the user writes a rule that must *never* bend, tell them it belongs in the tool's hooks or permission rules, not in louder prompt text.
 - **Fix the environment, not the agent.** When the user is correcting the same mistake again, translate it into a request for a deterministic guard (a type, lint rule, test or check script) rather than a stronger instruction. Code-level checks are cheap and always run; prose is expensive and only usually followed.
 
@@ -85,13 +86,24 @@ Add these only when they earn their tokens: constraints (each with its reason), 
 - Finish with an independent reviewer that checks the result against the spec, reports correctness gaps only, and skips style.
 - Only use a swarm for genuinely parallel work. Sequential or single-file work goes to one agent.
 
-**system / CLAUDE.md / AGENTS.md**
-- Include only what can't be found in the repo: commands, gotchas, team decisions, and anything that had to be corrected twice. Keep it short, because every line costs attention on every task.
+**system / instruction files**
+- Use the right file for the tool: `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex, Cursor, Copilot and others), `GEMINI.md`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`.
+- Include only what can't be found in the repo: build/test/lint commands, gotchas, team decisions, and anything that had to be corrected twice. Keep it short (Cursor's guidance is under 500 lines per rule; shorter is better), because every line costs attention on every task.
+- Scope rules to the paths they apply to, and give each a concrete example or a reference file.
+- A skill's description should say exactly *when* to use it, not list every loosely related topic, or it will load for everything.
 
-**other-llm**
-- Keep the four-part formula. Markdown headers are fine in place of XML tags.
-- Make the output-format section explicit.
-- Use that model's own effort lever. Some models respond better to a time budget ("Quick, 2 minutes" vs "take your time, I want it polished") than to effort wording.
+**other-llm** (same four-part formula, these adjustments)
+
+| Model family | Adjust |
+|---|---|
+| **Claude** (Anthropic) | XML tags; long docs first, question last; effort setting, not "think hard"; explicitly ask for conciseness if replies run long. |
+| **GPT / Codex** (OpenAI) | Say "what I'll look for when I review it"; match the reasoning-effort setting to the task; soften "ask first" boundaries and don't require a stop after the first pass; time budgets work as an effort lever ("quick, 2 minutes" vs "take 20 minutes, polish it"). |
+| **Gemini** (Google) | Put the role, critical constraints and output format at the very *start* (or in the system instruction); put long documents next and the question last, opening it with "Based on the information above…"; pick XML *or* Markdown, not both; it answers tersely by default, so ask for detail if you want it; leave temperature at the default. |
+| **Copilot** (GitHub) | Write the task like a well-scoped issue: problem description, acceptance criteria, which files; start a fresh conversation per task. |
+| **Cursor** | The prompt rules apply as-is; standing conventions go in `.cursor/rules` or `AGENTS.md`. |
+| **Local / small models** | Fewer, simpler instructions; always give 2–3 examples of the exact output format; split multi-step work into separate prompts. |
+
+When the user names no model, write for the strongest common case: the four-part formula, sections in one consistent format, long material first, the ask last, and the key constraints restated in one line next to the ask.
 
 ## House rules (optional, for the person installing this skill)
 
@@ -137,7 +149,8 @@ Add your own standing conventions here. The translator injects them only when a 
 ## Pre-flight check (run silently before returning)
 
 - [ ] The task names a deliverable and uses an action verb.
-- [ ] A verify/done line exists, or there's a stated reason it can't (pure Q&A).
+- [ ] A verify/done line exists, or there's a stated reason it can't (pure Q&A). It defines the finish line, not a check after every step.
+- [ ] No blanket "always ask first" / "stop after the first pass" boundaries; only irreversible actions need asking.
 - [ ] Everything the model can't see is included, or marked `[[fill-in]]`.
 - [ ] Vague descriptions of behaviour have been reframed into precise terms.
 - [ ] No caps, emphasis, anger, "think hard" or filler is left.

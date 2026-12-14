@@ -1,0 +1,16 @@
+<context>
+[[framework + auth library, with versions]]. Users get signed out about every 5 minutes, well before the intended session length of [[intended length]].
+Relevant config or code: [[paste auth/session config]]
+</context>
+
+<task>
+Find why sessions end after ~5 minutes and fix the root cause. Likely suspects: access-token lifetime vs. refresh-token flow, a silent refresh that never fires or fails, cookie expiry/SameSite settings, or server-side session TTL. Read the session and token-refresh code before naming a cause.
+</task>
+
+<constraints>
+Keep the existing login and logout endpoints' behaviour unchanged; other clients depend on them.
+</constraints>
+
+<done_when>
+A test that simulates time passing (fake clock) shows a session surviving past 5 minutes and refreshing correctly, and expiring at the intended limit. Show the test output.
+</done_when>

@@ -1,0 +1,4 @@
+Add dark mode to [[app, framework]], following how styling is done in [[an existing styled component or theme file]].
+Be ambitious: a theme toggle that defaults to the OS setting (prefers-color-scheme) and remembers the user's choice, semantic color tokens instead of hard-coded colors, and no flash of the wrong theme on load. Text must meet WCAG AA contrast in both themes.
+No new dependencies.
+Done when: switching themes updates every screen, the choice persists across a reload, and you return screenshots of [[2–3 key screens]] in both themes.
