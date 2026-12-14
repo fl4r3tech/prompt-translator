@@ -52,6 +52,15 @@ https://cursor.com/docs/rules
 
 ## Practitioners
 
+**Lydia Hallie (Claude Code team), "Rethinking Claude Code Best Practices"**, AI Engineer talk, Nov 11 2026. Used via written notes, not the video: https://brycewatson.com/research/claude-code-best-practices
+- Hard rules only for actions that can't be taken back, enforced with deny rules (examples: discarding uncommitted changes, reading `.env` or keys). → *agent mode, hard rules*
+- Hooks for lint / tests / full suite; exit code 2 blocks and sends Claude back, exit code 1 doesn't. → *Fix the environment*
+- A coordinator session that splits work, starts a thread per task and judges results without writing code; Projects handle context and parallel cloud sessions. → *swarm mode*
+- Instruction files hold only what Claude can't see in the code; shouted reminders now make results worse; ask for evidence, not claims. (Already in the skill; independent confirmation.)
+- Not used: the auto-mode block-rate percentages (the notes say they come from press coverage, not a study) and a `/doctor prompt-audit` command we haven't confirmed in the docs.
+- Related docs: Claude Code agent view, https://code.claude.com/docs/en/agent-view, and Projects, https://code.claude.com/docs/en/claude-projects
+- Seen via an X article, "The 7-Stage Agent Ladder" (@rcyxbt), and a quote-post about it. The article body wasn't readable, so nothing here comes from it.
+
 **Boris Cherny (creator of Claude Code)**: three things to tell the model: the task, the effort it deserves, and how to verify its work; talk to it like a coworker rather than over-scaffolding. → *The core formula*
 - Reported by Calcalist: https://www.calcalistech.com/ctechnews/article/xsem3l91w
 - InfoQ on his workflow (plan first, verify, parallel sessions): https://www.infoq.com/news/2026/01/claude-code-creator-workflow
