@@ -2,6 +2,8 @@
 
 **Paste in a rough prompt. Get back one an AI can act on.**
 
+> **v0.5: early release.** I've tested it on real prompts and fixed what broke. The blind A/B test that would prove it beats a raw prompt hasn't run yet. See [CHANGELOG.md](CHANGELOG.md).
+
 Most bad AI results come from the prompt, not the model. The model doesn't know your setup, which approach you already tried, what "done" means, or how big you wanted it, so it guesses. Prompt Translator rewrites what you typed into a precise, technical prompt that gives the model what it's missing and drops what it doesn't need.
 
 It's built for people doing software development who never learned "prompt engineering" and don't want to.
@@ -71,6 +73,10 @@ This project is independent and not affiliated with or endorsed by Anthropic, Op
 ## Contributing
 
 Rule changes need a source; example additions just need to be real. Run `python tests/run.py` and `python tools/lint_prompt.py <your-translation.txt>` before opening a PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits
+
+Written by **FL4R3 (Sean Hill)**.
 
 ## License
 
