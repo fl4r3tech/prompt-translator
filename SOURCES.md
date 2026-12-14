@@ -69,6 +69,11 @@ https://cursor.com/docs/rules
 
 **Thariq (on the same call)**: rage-prompting is entropy, noise with no information. → *Cut anger and emphasis*
 
+**"Harness, Loops and Graphs: How to Build AI Agents That Actually Finish the Job"**, an X article by @thedelost (Dec 2026)
+- The model proposes actions and the surrounding system owns the conditions: harness (tools, permissions, state), loop (attempt, evaluate, repair, stop), graph (dependencies and handoffs). → *LIMITS / STOP STATES*, *agent mode*, *swarm mode*
+- Specific ideas used: a per-run contract with required/forbidden/limits; three stop states (accepted, blocked, exhausted); feedback as a list of specific defects rather than "try again"; keep valid work and repair only what failed; persist run state outside the transcript; treat retrieved text as data; edges as output contracts; parallelism only when inputs are ready and outputs don't conflict; invalidate only what depends on a bad input.
+- The post that shared it attributed a quote about "systems that prompt themselves" to an Anthropic engineer's AI DevCon talk ("Learning while you Sleep: Beyond Memory to Dreaming"). We haven't verified that quote or its statistics, so nothing here relies on them.
+
 ## Community observations
 
 **Live vibe-coding streams (December 2026).** A widely watched streamer built a game live with coding agents and asked industry engineers on air for help with prompting. What generalizes from the public coverage:
