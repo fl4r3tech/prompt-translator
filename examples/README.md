@@ -107,7 +107,28 @@ The game launches, each system's tests pass, and a final reviewer agent checks t
 
 ---
 
-## 5. Already good
+## 5. Game feel (vocabulary reframe)
+
+**Before**
+
+> THE JUMP IS SO BAD WHY DOES IT NOT WORK WHEN I PRESS IT RIGHT AT THE EDGE AND HITTING ENEMIES FEELS LIKE NOTHING FIX IT
+
+**After** (target: agent, effort medium)
+
+```
+In [[engine]], tune the player controller in [[src/player/controller]]:
+1. Add coyote time (~100 ms grace window after leaving a ledge where a jump still registers) and input buffering (~100 ms, so a jump pressed just before landing fires on the first legal frame). Expose both as tunable constants.
+2. Add hit feedback on enemy impact: hitstop (~60 ms freeze), a 1–2 frame impact flash, and light screen shake.
+Done when: a test or debug overlay shows a jump pressed 80 ms after leaving a ledge still fires, and you return a short recording of a jump off a ledge and three enemy hits as proof.
+```
+
+**What changed:** turned rage into the two actual complaints; named the canonical techniques so the agent uses known solutions instead of inventing one; added an empirical check with a recording as proof.
+
+**New words:** *coyote time*: a short grace window to jump after walking off a ledge. *Input buffering*: remembering a press made slightly too early. *Hitstop*: a tiny freeze on impact that makes hits feel heavy.
+
+---
+
+## 6. Already good
 
 **Before**
 

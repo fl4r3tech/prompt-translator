@@ -39,6 +39,13 @@ https://code.claude.com/docs/en/best-practices
 **Simon Willison: Agentic Engineering Patterns**: coding agents work best with a validation mechanism they can run; pasting full working examples as inspiration is one of the strongest techniques. → *Done / verify*, *Show, don't describe*
 - https://simonwillison.net/guides/agentic-engineering-patterns/
 
+**Lauren Tan (@poteto)**: vocabulary is capability (you can only ask for what you can name); reframe vague asks into expert terms, including terms from adjacent fields; have the agent restate your goal in its own words before acting; be empirical and demand receipts; ask for root-cause fixes over quick patches; turn every bug into a test; check for vacuously true assertions; build and demo rather than ask permission; fix the environment, not the agent, with deterministic checks ranked above prose (her "pyramid": codebase design, then static analysis and tests, then runtime and formal verification, then prose, then human review). → *Vocabulary is capability*, *Reframe*, *Restate*, *agent mode*, *New words* output, much of the glossary
+- Her collected prompt guidance: https://poteto.fyi/en/prompts/
+- She coached xQc on live prompting in December 2026. Clips: https://youtu.be/3IQHJRR7Fhw, https://youtu.be/eHJsHiJgPNM, https://youtu.be/unC6Yds2mv0
+- Community skill sets built on her principles: https://github.com/mattppal/xqc-skills, https://github.com/aeopress/poteto-skill
+
+**Thariq (on the same call)**: rage-prompting is entropy, noise with no information. → *Cut anger and emphasis*
+
 ## Community observations
 
 **Live vibe-coding streams (December 2026).** A widely watched streamer built a game live with coding agents and asked industry engineers on air for help with prompting. What generalizes from the public coverage:

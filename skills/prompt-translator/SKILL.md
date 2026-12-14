@@ -9,6 +9,8 @@ Turn a rough prompt into the shortest prompt that still gets the best result in 
 
 The goal is the **most work done per token**, not the fewest tokens. Cut filler. Never cut information the model can't work out for itself, because that information is what makes a prompt work.
 
+**Vocabulary is capability.** You can only ask for what you can name. One precise term ("coyote time", "optimistic UI", "idempotent retry") points the model at a well-known engineering solution that two paragraphs of vague description never reach. Swapping the user's words for the field's words is the translator's single most valuable move, and teaching those words back to the user is the second.
+
 ## The core formula
 
 Every translated prompt must contain these four parts:
@@ -28,11 +30,12 @@ Add these only when they earn their tokens: constraints (each with its reason), 
    - `swarm`: a big task split across parallel subagents or sessions
    - `system`: a reusable system prompt, CLAUDE.md / AGENTS.md, or skill
    - `other-llm`: a model with different conventions (named by the user)
-2. **Pull out the intent**: the end product, what done looks like, and what the model can't see.
-3. **Find the gaps**: ask at most 2 short questions, and only if the answer would change the output a lot. Otherwise make the most likely assumption and mark it `[[like this]]` so the user can swap it.
-4. **Rewrite** using the rules below.
-5. **Run the pre-flight check.**
-6. **Return** using the output format. Do not carry out the translated prompt unless asked.
+2. **Pull out the intent**: the end product, what done looks like, and what the model can't see. If the input is a long or messy dump (a voice transcript, a pasted chat thread), restate the goal and the problem in one or two plain sentences first, and rewrite from that restatement.
+3. **Reframe**: for each vague description of an experience or behaviour, find the 1–3 precise terms an expert would use, including terms borrowed from neighbouring fields (game feel, UX, distributed systems, security). Rewrite in those terms.
+4. **Find the gaps**: ask at most 2 short questions, and only if the answer would change the output a lot. Otherwise make the most likely assumption and mark it `[[like this]]` so the user can swap it.
+5. **Rewrite** using the rules below.
+6. **Run the pre-flight check.**
+7. **Return** using the output format. Do not carry out the translated prompt unless asked.
 
 ## Rewrite rules
 
@@ -41,10 +44,11 @@ Add these only when they earn their tokens: constraints (each with its reason), 
 - **The reason behind each constraint.** "No ellipses, because a text-to-speech engine reads this" generalizes better than "NEVER use ellipses."
 - **Scope signals.** Models read requests conservatively. When the user wants the full version, say "be ambitious" and list what that includes.
 - **A reference point for taste-driven work** ("polished like a newspaper data graphic"). Then trust the model's taste instead of micromanaging it.
+- **Ambition, when the user has it.** A bold, measurable target ("make this 10x faster", "delete a third of this module without changing behaviour") gets more than a timid ask. Pair it with the verify step so ambition can't turn into breakage.
 
 ### Cut (this is waste, or actively harmful)
 - Pleasantries, backstory that doesn't change the output, and restating the same ask.
-- ALL CAPS, "CRITICAL", "YOU MUST", and anger or insults ("rage-prompting"). Current models over-apply emphasized rules, and frustration adds no information. State each rule plainly, once.
+- ALL CAPS, "CRITICAL", "YOU MUST", and anger or insults ("rage-prompting"). Rage is entropy: it adds noise and no information, and current models over-apply emphasized rules. Find the actual complaint inside it ("the jump feels late") and state that plainly, once.
 - "Think step by step", "think hard", "don't be lazy", "keep going until done". The tool's effort or reasoning setting controls depth, and these phrases tend to cause over-work. Put `[set effort high]` in a note instead.
 - Hand-written plans for the model's reasoning. Give the goal and the constraints instead.
 - Facts an agent can find by reading the repo itself.
@@ -63,10 +67,16 @@ Add these only when they earn their tokens: constraints (each with its reason), 
 **agent**
 - Name the files or paste them. Use `@path` where the tool supports it.
 - Include the verification command, and ask for its output as evidence.
+- **Be empirical.** Ask the agent to prove it works by running it the way a user would and returning receipts: test output, a screenshot, a short recording. A claim of "it works" with no run behind it isn't evidence.
+- **Root cause over band-aid.** Ask for the real fix even when it touches more code, because agents copy quick patches into new code.
+- **Every bug becomes a test.** Have the fix ship with a regression test (or a property test or fuzz seed) that fails before the fix and passes after.
+- **Check the tests are real.** For new tests or assertions, add "Confirm none of these pass vacuously, i.e. without actually checking anything."
+- **Show, don't ask**, for reversible work: "Don't ask whether to try it. Build it and come back with a demo." Keep the ask-first rule for anything irreversible.
 - For anything bigger than a quick fix, plan first: "Plan the change and show me before editing."
 - When the spec is unclear, use the interview pattern: "Interview me with multiple-choice questions until you could write SPEC.md, then write it."
 - State reversibility limits: ask before pushing, deleting, deploying or touching hardware.
 - If the user writes a rule that must *never* bend, tell them it belongs in the tool's hooks or permission rules, not in louder prompt text.
+- **Fix the environment, not the agent.** When the user is correcting the same mistake again, translate it into a request for a deterministic guard (a type, lint rule, test or check script) rather than a stronger instruction. Code-level checks are cheap and always run; prose is expensive and only usually followed.
 
 **swarm** (parallel agents)
 - Split the work into independent units. Each unit gets a **goal**, the **context** it needs, **one distinct job**, and the **files it owns**. No two agents own the same file.
@@ -108,12 +118,28 @@ Add your own standing conventions here. The translator injects them only when a 
 | do the git thing | commit with a descriptive message on branch <x>; ask before pushing |
 | make lots of AIs do it | swarm: N subagents, each with a goal, context, one job and owned files; orchestrator integrates |
 | add a database | pick a store for <access pattern>; schema, migrations, and how it's tested |
+| the jump feels unfair when I walk off a ledge | coyote time (a short grace window after leaving a ledge) + input buffering |
+| hits don't feel strong | hitstop (a brief freeze on impact) + impact frames + screen shake |
+| players get lost | visual landmarks ("weenies") for navigation, not HUD arrows |
+| show ammo without cluttering the screen | diegetic UI (state shown inside the game world) |
+| my shots don't register online | favor-the-shooter hit registration with server-side lag compensation |
+| it feels slow even though it's fast | reduce perceived latency: optimistic UI, skeleton states, instant feedback |
+| too many options on screen | progressive disclosure |
+| users can't tell where a button leads | improve information scent (labels that predict what's behind them) |
+| keep working when the API is down | graceful degradation to a working core |
+| retrying breaks things | make the operation idempotent |
+| it gets overwhelmed under load | backpressure: bounded queues, capped concurrency |
+| two saves overwrite each other | concurrent write conflict; optimistic concurrency with a version check |
+| it freezes forever sometimes | check liveness and deadlock freedom; add timeouts |
+| bad data keeps sneaking in | make illegal states unrepresentable (tagged unions, state machines, parsed types) |
+| the test passes but checks nothing | vacuously true assertion |
 
 ## Pre-flight check (run silently before returning)
 
 - [ ] The task names a deliverable and uses an action verb.
 - [ ] A verify/done line exists, or there's a stated reason it can't (pure Q&A).
 - [ ] Everything the model can't see is included, or marked `[[fill-in]]`.
+- [ ] Vague descriptions of behaviour have been reframed into precise terms.
 - [ ] No caps, emphasis, anger, "think hard" or filler is left.
 - [ ] Every constraint carries its reason.
 - [ ] Long inputs sit above the ask.
@@ -125,8 +151,11 @@ Add your own standing conventions here. The translator injects them only when a 
 1. **Target**, plus a suggested effort level when it matters.
 2. **Translated prompt** in one fenced code block, ready to paste.
 3. **What changed:** 2–4 bullets, each naming the rule applied.
-4. **Fill-ins:** the `[[placeholders]]` to replace, if there are any.
+4. **New words:** each precise term the translation introduced, with a one-line plain definition, so the user can use it themselves next time. Omit this section if no new terms were introduced.
+5. **Fill-ins:** the `[[placeholders]]` to replace, if there are any.
 
 If the original prompt is already good, say so in one line and make only the small edits.
+
+When the user is stuck on *what* to ask for rather than how to say it, offer a reframe instead: 8–12 expert terms for the area, each with a one-line definition, and let them pick.
 
 No prompt is truly foolproof. When a result misses, translate a follow-up that names exactly what was wrong, rather than "try again". After two failed corrections, start a fresh session with one prompt that includes what you learned.

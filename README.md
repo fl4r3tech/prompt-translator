@@ -6,6 +6,8 @@ Most bad AI results come from the prompt, not the model. The model doesn't know 
 
 It's built for people doing software development who never learned "prompt engineering" and don't want to.
 
+The core idea comes from a piece of advice that went around during a widely watched live vibe-coding stream in December 2026: **you can only ask for what you can name.** The fix for a weak prompt is usually a better word, not a longer sentence. Prompt Translator finds those words for you, and teaches them back, so every translation leaves you with a bigger vocabulary for next time.
+
 ```
 you:   hey can you fix my code its crashing when i click save PLEASE dont break anything
        ↓
@@ -32,7 +34,7 @@ Every translated prompt is built on four parts:
 
 It also cuts what hurts: ALL-CAPS warnings, "think step by step", angry rewrites, and long backstory. It turns "don't do X" into "do Y", puts long logs above the question, and swaps vague words for the right technical terms. It has modes for one-off chat questions, coding agents, parallel "swarms" of agents, reusable system prompts, and non-Claude models.
 
-The output is the rewritten prompt, ready to paste, plus a short list of what changed and why, so you learn the patterns as you go.
+The output is the rewritten prompt, ready to paste, plus a short list of what changed and why. It also defines every new technical term it used, so you learn the patterns and the vocabulary as you go.
 
 ## Install
 
@@ -56,7 +58,7 @@ Open `SKILL.md` and fill in the **House rules** section with your own standing c
 
 ## Where the rules come from
 
-Every rule traces back to published guidance from the people who build and use these models daily: Anthropic's prompting docs, the Claude Code team, Andrej Karpathy on context engineering, Simon Willison's agentic engineering patterns, and lessons from public live vibe-coding streams. See [SOURCES.md](SOURCES.md) for links, and for which rule came from where.
+Every rule traces back to published guidance from the people who build and use these models daily: Anthropic's prompting docs, the Claude Code team, Lauren Tan (@poteto) on vocabulary and empirical verification, Andrej Karpathy on context engineering, Simon Willison's agentic engineering patterns, and lessons from public live vibe-coding streams. See [SOURCES.md](SOURCES.md) for links, and for which rule came from where.
 
 This project is independent and not affiliated with or endorsed by Anthropic, OpenAI or anyone else cited.
 
