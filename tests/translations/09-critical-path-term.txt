@@ -1,0 +1,2 @@
+Use one orchestrator that owns the critical path.
+Done when: tests pass.

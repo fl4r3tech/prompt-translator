@@ -38,7 +38,7 @@ Add these only when they earn their tokens: constraints (each with its reason), 
 ## Rewrite rules
 
 ### Keep (this is where the value is)
-- **Exact identifiers**: paths, function names, addresses, versions, and error text verbatim in a code block.
+- **Exact identifiers**: paths, function names, addresses, versions, and error text verbatim in a code block. Put any literal string the model must reproduce (a status line, a label, a command) in backticks, so it reads as "copy this exactly" rather than as emphasis.
 - **The reason behind each constraint.** "No ellipses, because a text-to-speech engine reads this" generalizes better than "NEVER use ellipses."
 - **Scope signals.** Models read requests conservatively. When the user wants the full version, say "be ambitious" and list what that includes.
 - **A reference point for taste-driven work** ("polished like a newspaper data graphic"). Then trust the model's taste instead of micromanaging it.

@@ -19,7 +19,8 @@ CHECKS = [
     ("no shouting",
      lambda t: shouting(t)),
     ("no emphasis words",
-     lambda t: hit(t, r"\b(CRITICAL|IMPORTANT|YOU MUST|NEVER EVER|!!+)")),
+     # Case-sensitive on purpose: "CRITICAL:" is emphasis, "critical path" is a term.
+     lambda t: hit(t, r"\b(CRITICAL|IMPORTANT|YOU MUST|NEVER EVER)\b|!!+", flags=0)),
     ("no outdated effort phrases",
      lambda t: hit(t, r"think (step by step|hard|harder)|don'?t be lazy|keep going until (it'?s )?done|take a deep breath")),
     ("no per-step re-testing",
@@ -60,8 +61,8 @@ def strip_code(t: str) -> str:
     return re.sub(r"`[^`]*`", "", t)
 
 
-def hit(t: str, pattern: str):
-    m = re.search(pattern, strip_code(t), re.I)
+def hit(t: str, pattern: str, flags=re.I):
+    m = re.search(pattern, strip_code(t), flags)
     return f"found {m.group(0)!r}" if m else None
 
 
