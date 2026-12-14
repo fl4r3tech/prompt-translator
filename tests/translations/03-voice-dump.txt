@@ -16,3 +16,4 @@ Runs from cron on a Raspberry Pi ([[model, OS]]), so memory and CPU are limited.
 <done_when>
 All three sites return prices, a run finishes in under [[target, e.g. 1 minute]] (show before/after timings), and a test with a faked lower price triggers exactly one email (use a local SMTP debug server). Show the outputs.
 </done_when>
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.

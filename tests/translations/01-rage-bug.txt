@@ -14,3 +14,4 @@ Keep the existing login and logout endpoints' behaviour unchanged; other clients
 <done_when>
 A test that simulates time passing (fake clock) shows a session surviving past 5 minutes and refreshing correctly, and expiring at the intended limit. Show the test output.
 </done_when>
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.

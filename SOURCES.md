@@ -84,6 +84,11 @@ https://cursor.com/docs/rules
 - Also used: separate preparation from external commitment and reconcile status before retrying a consequential action; approval as an evidence package (artifact, sources, checks, caveats, exact version); debug the layer that owns the failure before touching the prompt; evaluate with failure cases and cost per accepted artifact; change one component at a time; the build order from one contract-backed task up to graphs and approval gates. → *evidence package*, *Make retries safe*, *failed-result triage*, *harness build order*
 - The post that shared it attributed a quote about "systems that prompt themselves" to an Anthropic engineer's AI DevCon talk ("Learning while you Sleep: Beyond Memory to Dreaming"). We haven't verified that quote or its statistics, so nothing here relies on them.
 
+## Real-prompt testing (December 2026)
+
+Five real prompts were translated and run in the AIs they were written for (Claude, Gemini, ChatGPT image generation). Each result was checked against the prompt's own finish line.
+- Two of the prompts went out with their fill-ins still blank. One model filled the answer with "TBD" placeholders, and the other used the example text inside the brackets as if it were the user's choice. → *the fill-in guard*
+
 ## Community observations
 
 **Live vibe-coding streams (December 2026).** A widely watched streamer built a game live with coding agents and asked industry engineers on air for help with prompting. What generalizes from the public coverage:

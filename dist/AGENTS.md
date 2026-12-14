@@ -39,7 +39,7 @@ When a person will approve the result, ask for an **evidence package** instead o
    - `other-llm`: a model with different conventions (named by the user)
 2. **Pull out the intent**: the end product, what done looks like, and what the model can't see. If the input is a long or messy dump (a voice transcript, a pasted chat thread), restate the goal and the problem in one or two plain sentences first, and rewrite from that restatement.
 3. **Reframe**: for each vague description of an experience or behaviour, find the 1–3 precise terms an expert would use, including terms borrowed from neighbouring fields (game feel, UX, distributed systems, security). Rewrite in those terms.
-4. **Find the gaps**: ask at most 2 short questions, and only if the answer would change the output a lot. Otherwise make the most likely assumption and mark it `[[like this]]` so the user can swap it.
+4. **Find the gaps**: ask at most 2 short questions, and only if the answer would change the output a lot. Otherwise make the most likely assumption and mark it `[[like this]]` so the user can swap it. Any prompt with a fill-in ends with the fill-in guard (see Output format).
 5. **Rewrite** using the rules below.
 6. **Run the pre-flight check.**
 7. **Return** using the output format. Do not carry out the translated prompt unless asked.
@@ -168,7 +168,7 @@ Add your own standing conventions here. The translator injects them only when a 
 - [ ] A verify/done line exists, or there's a stated reason it can't (pure Q&A). It defines the finish line, not a check after every step.
 - [ ] No blanket "always ask first" / "stop after the first pass" boundaries; only irreversible actions need asking.
 - [ ] Unattended or costly agent runs have a limit and the three stop states (accepted / blocked / exhausted).
-- [ ] Everything the model can't see is included, or marked `[[fill-in]]`.
+- [ ] Everything the model can't see is included, or marked `[[fill-in]]`, and a prompt with any fill-in ends with the fill-in guard.
 - [ ] Vague descriptions of behaviour have been reframed into precise terms.
 - [ ] No caps, emphasis, anger, "think hard" or filler is left.
 - [ ] Every constraint carries its reason.
@@ -182,7 +182,11 @@ Add your own standing conventions here. The translator injects them only when a 
 2. **Translated prompt** in one fenced code block, ready to paste.
 3. **What changed:** 2–4 bullets, each naming the rule applied.
 4. **New words:** each precise term the translation introduced, with a one-line plain definition, so the user can use it themselves next time. Omit this section if no new terms were introduced.
-5. **Fill-ins:** the `[[placeholders]]` to replace, if there are any.
+5. **Fill-ins:** the `[[placeholders]]` to replace, if there are any, with a reminder to replace them before sending.
+
+**The fill-in guard.** People send prompts with the fill-ins still blank. The model then either writes "TBD" everywhere or treats example text inside the brackets as the user's decision. So whenever the translated prompt contains a fill-in, its last line is exactly:
+`If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.`
+The line contains no brackets itself, so a model can't mistake it for a blank.
 
 If the original prompt is already good, say so in one line and make only the small edits.
 

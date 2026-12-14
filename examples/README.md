@@ -31,6 +31,7 @@ Keep the public API of [[module]] unchanged; other services call it.
 <done_when>
 Write a test that reproduces the crash, show it failing, then passing after the fix. Run the full suite and show the output.
 </done_when>
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 ```
 
 **What changed:** added a verify step with evidence; turned "really important / PLEASE" into nothing (it carried no information); turned "don't break anything" into one specific protected behaviour with its reason; asked for the error text the model can't see.
@@ -50,6 +51,7 @@ Build the settings page in [[path/to/pages]], following the pattern in [[an exis
 Be ambitious: empty and error states, a working save flow with validation, keyboard navigation, and mobile layout, not just the static form.
 No new dependencies.
 Done when: the page renders, saving persists across a reload, and [[test command]] passes. Show the output.
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 ```
 
 **What changed:** pointed at an existing pattern instead of describing one; said how big to go; added a done check.
@@ -68,6 +70,7 @@ Done when: the page renders, saving persists across a reload, and [[test command
 I know [[a language you know, e.g. C# or Python]] but have never used C or C++.
 Explain pointers from scratch: what one is in memory, how & and * work, and why you'd use one. Map each idea to its closest equivalent in [[that language]].
 Use one small, runnable C example and walk through what each line does in memory.
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 ```
 
 **What changed:** gave the background the model can't see; named the specific concepts; asked for a concrete example instead of an abstract explanation.
@@ -101,6 +104,7 @@ Run these in parallel. Each owns only its listed files and returns a five-line s
 <done_when>
 The game launches, each system's tests pass, and a final reviewer agent checks the build against SPEC.md and reports correctness gaps only, skipping style.
 </done_when>
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 ```
 
 **What changed:** gave every agent a goal, one job and its own files so they can't collide; made the orchestrator define interfaces first; added an independent review.
@@ -120,6 +124,7 @@ In [[engine]], tune the player controller in [[src/player/controller]]:
 1. Add coyote time (~100 ms grace window after leaving a ledge where a jump still registers) and input buffering (~100 ms, so a jump pressed just before landing fires on the first legal frame). Expose both as tunable constants.
 2. Add hit feedback on enemy impact: hitstop (~60 ms freeze), a 1–2 frame impact flash, and light screen shake.
 Done when: a test or debug overlay shows a jump pressed 80 ms after leaving a ledge still fires, and you return a short recording of a jump off a ledge and three enemy hits as proof.
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 ```
 
 **What changed:** turned rage into the two actual complaints; named the canonical techniques so the agent uses known solutions instead of inventing one; added an empirical check with a recording as proof.

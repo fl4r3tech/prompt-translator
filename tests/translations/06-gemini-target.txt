@@ -8,3 +8,4 @@ Based on the information above:
 1. List every endpoint needed to sync one user's calendar (initial full sync plus incremental updates), with the exact path, method, auth requirement and pagination/sync-token behaviour, quoting the relevant line of the doc for each.
 2. Write a TypeScript module [[runtime, e.g. Node 22]] that performs the initial sync and incremental sync, handles pagination and rate limits (retry with backoff on 429), and exposes `syncCalendar(userId)`.
 Done when: the module type-checks with strict mode and includes a unit test that mocks the endpoints for one full and one incremental sync.
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.

@@ -34,7 +34,16 @@ CHECKS = [
      else "no done/verify criteria found (fine only for pure Q&A; add `lint: qa` to skip)"),
     ("placeholders are well-formed",
      lambda t: hit(t, r"\[\[\s*\]\]|\[\[[^\]]*$")),
+    ("fill-ins are guarded",
+     # Real-prompt testing: blanks sent unfilled came back as "TBD" everywhere, or the
+     # example inside the brackets was taken as the user's decision.
+     lambda t: None if not re.search(r"\[\[[^\]\n]+\]\]", t) or FILL_IN_GUARD in t
+     else "has [[fill-ins]] but no fill-in guard line (see Output format in SKILL.md)"),
 ]
+
+FILL_IN_GUARD = ("If any text in double square brackets is still in this prompt, ask me for "
+                 "those values before starting. Treat examples inside the brackets as "
+                 "suggestions, not decisions.")
 
 EMPHASIS_CAPS = {"ALWAYS", "NEVER", "MUST", "NOW", "DONT", "DON'T", "NOT", "DO",
                  "STOP", "PLEASE", "WHY", "FIX", "ONLY", "ANY", "ANYTHING", "EVERYTHING"}

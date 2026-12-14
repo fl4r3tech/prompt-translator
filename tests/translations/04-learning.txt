@@ -1,4 +1,5 @@
 I know [[a language you're comfortable in]] but don't understand async/await in [[the language you're learning]].
 Explain it from scratch: what problem it solves (waiting on I/O without blocking), what a promise/future/task is, what `await` actually does to the function, and how the event loop picks up where it left off.
 Use one small runnable example that fetches two URLs, first sequentially then concurrently, and walk through what happens line by line and why the second is faster. Map each idea to its closest equivalent in [[the language you know]].
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
 lint: qa

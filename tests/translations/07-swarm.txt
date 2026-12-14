@@ -16,3 +16,4 @@ Run in parallel; each owns only its files and returns a five-line summary with b
 <done_when>
 A final reviewer re-runs the same measurements on the same pages and reports before/after for every target, flagging any page that got worse. No visual or functional regressions on [[key pages]] (screenshots compared).
 </done_when>
+If any text in double square brackets is still in this prompt, ask me for those values before starting. Treat examples inside the brackets as suggestions, not decisions.
