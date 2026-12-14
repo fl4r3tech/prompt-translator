@@ -23,6 +23,10 @@ and commit the regenerated `dist/` files with your change. CI runs `python tools
 - Add it to `examples/README.md`: the rough prompt, the translation, and the "what changed" line.
 - Use realistic prompts. Remove anything private: names, internal paths, keys, customer data.
 
+**Measuring a change**
+- Test both directions: a change that stops bad prompts must not start flagging good ones (false rejections count as much as false acceptances). `tests/run.py` checks both.
+- Change one rule at a time, so it's clear which change helped.
+
 **Glossary entry**
 - A casual phrase people actually type, paired with the precise version a model can act on.
 
