@@ -52,6 +52,7 @@ When a person will approve the result, ask for an **evidence package** instead o
 - **The reason behind each constraint.** "No ellipses, because a text-to-speech engine reads this" generalizes better than "NEVER use ellipses."
 - **Scope signals.** Models read requests conservatively. When the user wants the full version, say "be ambitious" and list what that includes.
 - **A reference point for taste-driven work** ("polished like a newspaper data graphic"). Then trust the model's taste instead of micromanaging it.
+- **Citations as number and title.** When the prompt asks for citations to a code, standard or spec (a building or electrical code, an RFC, an ISO standard), name the exact edition and ask for each citation as its number plus its title, e.g. `445.12 Overcurrent Protection`. Models fill every citation slot they're given, and section numbers move between editions, so they mix numbers from different years. With the title next to the number, a wrong citation shows on a quick read.
 - **Ambition, when the user has it.** A bold, measurable target ("make this 10x faster", "delete a third of this module without changing behaviour") gets more than a timid ask. Pair it with the verify step so ambition can't turn into breakage.
 
 ### Cut (this is waste, or actively harmful)

@@ -88,6 +88,7 @@ https://cursor.com/docs/rules
 
 Five real prompts were translated and run in the AIs they were written for (Claude, Gemini, ChatGPT image generation). Each result was checked against the prompt's own finish line.
 - Two of the prompts went out with their fill-ins still blank. One model filled the answer with "TBD" placeholders, and the other used the example text inside the brackets as if it were the user's choice. → *the fill-in guard*
+- A prompt that demanded a code citation for every design decision got one for every decision, and several were wrong: section numbers from an older edition of the same code, and numbers whose sections cover a different topic. Checked against published code summaries. → *Citations as number and title*
 
 ## Community observations
 
